@@ -1,0 +1,7 @@
+# AI Decision Graph
+
+> First-hand stories of people using AI to make things, learn and solve everyday problems.
+
+- [Story collection](https://aidecisiongraph.com/): Each editorial summary links directly to its original source.
+- [About](https://aidecisiongraph.com/about/): Selection and editorial principles.
+- [Privacy](https://aidecisiongraph.com/privacy/): How visits and story recommendations are handled.

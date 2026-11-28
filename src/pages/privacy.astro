@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { editorEmail } from '../lib/site';
+---
+<BaseLayout title="Privacy" description="How this site handles visits, links and story recommendations.">
+  <article class="essay">
+    <h1>Privacy</h1>
+    <p class="lede">You can read the collection and visit a maker’s work without creating an account.</p>
+    <h2>Story recommendations</h2>
+    <p>“Suggest a story” opens a form hosted by Tally. The form asks for the original story or project link and your email address. Both are required. You can also add a note about what caught your eye. Tally processes the information you submit. Read <a href="https://tally.so/help/privacy-policy">Tally’s privacy policy</a> for details.</p>
+    <p>The editor receives form suggestions by email and uses the address you provide to follow up when possible. If you submit a pull request, the editor can reply there. Including your email address in a pull request is optional. Story listings omit contact details.</p>
+    <h2>Site analytics</h2>
+    <p>The public site uses Google Analytics to measure page visits and clicks on story and recommendation links. For information on how Google processes visits, see <a href="https://policies.google.com/technologies/partner-sites">Google’s partner-site notice</a>.</p>
+    <h2>Contact</h2>
+    <p>For a correction or a question about information you sent, email <a href={`mailto:${editorEmail}`}>{editorEmail}</a>.</p>
+  </article>
+</BaseLayout>

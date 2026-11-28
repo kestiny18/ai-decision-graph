@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { categories, formatDate, visibleCategories, visibleStories } from '../lib/stories';
+import { repositoryUrl, suggestUrl } from '../lib/site';
+---
+<BaseLayout>
+  <header class="hero">
+    <div class="hero-text">
+      <h1>What can humans<br /><em>do with AI?</em></h1>
+      <p>First-hand stories of people using AI to make things, solve problems and follow their curiosity.</p>
+    </div>
+    <div class="cover"><img src="/images/workbench.webp" width="1152" height="768" alt="Editorial illustration of a hand adjusting a drum machine beside a pencil and a notebook." fetchpriority="high" onerror="this.parentElement.hidden = true" /></div>
+  </header>
+  <section id="stories" class="archive" aria-labelledby="stories-heading">
+    <div class="archive-heading">
+      <h2 id="stories-heading">The story collection</h2>
+      {visibleStories.length > 0 && <p class="count" aria-live="polite" aria-atomic="true"><span data-count>{visibleStories.length} {visibleStories.length === 1 ? 'story' : 'stories'}</span>{visibleStories.length > 1 && <><span aria-hidden="true"> / </span>Newest first</>}</p>}
+    </div>
+    {visibleCategories.length > 1 && <div class="filters" role="group" aria-label="Filter stories by scene" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All stories</button>
+      {visibleCategories.map(([key, label]) => <button type="button" data-filter={key} data-scene={key} aria-pressed="false">{label}</button>)}
+    </div>}
+    <div class="story-list">
+      {visibleStories.map(story => <article id={story.id} class="story" data-category={story.category}>
+        <div class="story-meta">
+          <span class="scene" data-scene={story.category}>{categories[story.category]}</span>
+          <time datetime={story.date}>{formatDate(story.date)}</time>
+        </div>
+        <div class="story-body">
+          <h3><a href={story.source} target="_blank" rel="noopener noreferrer" aria-label={`${story.title} (opens in a new tab)`} data-event="read_source">{story.title}</a></h3>
+          <p class="summary">{story.summary}</p>
+        </div>
+        <a class="permalink" href={story.source} target="_blank" rel="noopener noreferrer" data-permalink aria-label={`Copy original article link for “${story.title}”`} title="Copy original article link">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="link-icon" d="m10 13 4-4m-5 1-3 3a3.6 3.6 0 0 0 5 5l3-3m1-1 3-3a3.6 3.6 0 0 0-5-5l-3 3"/>
+            <path class="copied-icon" d="m5 12 4 4L19 6"/>
+          </svg>
+        </a>
+      </article>)}
+      {visibleStories.length === 0 && <div class="empty"><h3>The first stories are on their way.</h3><p>We’re checking the sources for our first collection.</p></div>}
+    </div>
+    <p class="story-submission">Know a story we should read? <a href={suggestUrl} target="_blank" rel="noopener noreferrer" data-event="suggest_story">Send us the original link</a> or open a pull request in <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" data-event="suggest_story">our GitHub repository</a>.</p>
+  </section>
+  <div class="copy-status" role="status" aria-live="polite"></div>
+</BaseLayout>
+<script>
+  const filters = document.querySelector<HTMLDivElement>('.filters');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const articles = Array.from(document.querySelectorAll<HTMLElement>('article[data-category]'));
+  const count = document.querySelector('[data-count]');
+  function filterBy(category: string) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+    let visible = 0;
+    for (const article of articles) {
+      article.hidden = category !== 'all' && article.dataset.category !== category;
+      if (!article.hidden) visible++;
+    }
+    if (count) count.textContent = visible + (visible === 1 ? ' story' : ' stories');
+  }
+  for (const button of buttons) button.addEventListener('click', () => filterBy(button.dataset.filter!));
+  if (filters) filters.hidden = false;
+  function revealLinkedStory() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('article[hidden]')) {
+      filterBy('all');
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', revealLinkedStory);
+  const status = document.querySelector<HTMLElement>('.copy-status');
+  let timer: number;
+  let lastCopied: HTMLAnchorElement | undefined;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-permalink]')) {
+    link.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(link.href);
+        lastCopied?.removeAttribute('data-copied');
+        link.setAttribute('data-copied', '');
+        lastCopied = link;
+        if (status) status.textContent = 'Article link copied';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          link.removeAttribute('data-copied');
+          lastCopied = undefined;
+          if (status) status.textContent = '';
+        }, 2200);
+      } catch {
+        window.prompt('Copy the original article link:', link.href);
+      }
+    });
+  }
+</script>

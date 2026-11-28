@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { repositoryUrl, suggestUrl } from '../lib/site';
+---
+<BaseLayout title="About" description="How AI Decision Graph finds, checks and credits first-hand stories of people working with AI.">
+  <article class="essay">
+    <h1>About the collection</h1>
+    <p class="lede">A musician wants a particular sound. A family wants to piece together its history. Our stories begin with a person who has something they want to do.</p>
+    <p>AI Decision Graph follows what happens when people bring AI into that work. Each entry summarizes the attempt and links to the maker’s own account.</p>
+    <h2>What earns a place here?</h2>
+    <ul>
+      <li><strong>A person and a purpose.</strong> We want to understand who tried something and why it mattered to them.</li>
+      <li><strong>A traceable process.</strong> The source helps us tell which decisions the person made, where AI helped and what needed another try.</li>
+      <li><strong>An observable outcome.</strong> A working tool, a recording, a notebook or an account of a failed experiment can all show what happened.</li>
+    </ul>
+    <h2>Why link straight to the maker?</h2>
+    <p>Open a story to read the maker’s account in their own words and follow the details that interest you.</p>
+    <h2>Have a story in mind?</h2>
+    <p>Share the original article through our <a href={suggestUrl} target="_blank" rel="noopener noreferrer" data-event="suggest_story">Tally form</a> or open a pull request in <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" data-event="suggest_story">our GitHub repository</a>. A sentence about what caught your eye is always welcome.</p>
+    <p>The editor reads the original account and checks it against the criteria above. Accepted stories go live automatically after the editor merges the pull request. If the editor passes on a story, they try to share the reason by email for form submissions or in a comment on the pull request.</p>
+  </article>
+</BaseLayout>
