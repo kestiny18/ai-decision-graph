@@ -1,5 +1,9 @@
 import { z } from 'astro/zod';
-import entries from '@data/stories.json';
+
+const entries = Object.values(import.meta.glob('../data/stories/*.json', {
+  eager: true,
+  import: 'default',
+}));
 
 export const categories = {
   everyday: 'Everyday life',
@@ -25,7 +29,7 @@ const storySchema = z.object({
 
 const stories = z.array(storySchema).parse(entries);
 if (new Set(stories.map(story => story.id)).size !== stories.length) {
-  throw new Error('Each story needs its own permanent ID in stories.json.');
+  throw new Error('Each story file needs a unique, permanent ID.');
 }
 export const visibleStories = stories
   .filter(story => story.status === 'published')
