@@ -15,7 +15,7 @@
 
 如果决定暂不收录，编辑会尽量说明原因。表单投稿通过邮件回复，PR 投稿在原 PR 中回复，视精力而定。
 
-每条案例使用稳定的 `id`，填写 `title`、`maker`、`date`（`YYYY-MM-DD`）、`category`、`summary` 和原文地址 `source`。审核通过后将 `status` 设为 `published`。可选字段 `recommenderEmail` 供编辑跟进，PR 投稿时可以省略。[案例数据](src/data/stories.json) · [可用分类和字段校验](src/lib/stories.ts)
+在 [`src/data/stories/`](src/data/stories/) 中为每条案例添加一个 `<id>.json` 文件。每条案例使用稳定的 `id`，填写 `title`、`maker`、`date`（`YYYY-MM-DD`）、`category`、`summary` 和原文地址 `source`。审核通过后将 `status` 设为 `published`。投稿人的联系信息留在 Tally 中，供编辑跟进。[可用分类和字段校验](src/lib/stories.ts)
 
 ## 本地运行
 

@@ -1,0 +1,10 @@
+{
+  "id": "open-family-tree",
+  "status": "published",
+  "title": "I Built Our Family Tree With Claude — Then Gave It Away",
+  "maker": "Prasad Karunakaran",
+  "date": "2026-05-15",
+  "category": "making",
+  "summary": "Prasad Karunakaran wanted his kids to inherit a family history scattered across group chats, old photos, and relatives’ memories. He built a private, searchable family tree by giving Claude Code small, testable tasks and keeping decisions in a written spec. Then he open-sourced the app so other families could run it with their own data.",
+  "source": "https://mypolymathproject.substack.com/p/i-built-our-family-tree-with-claude"
+}

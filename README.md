@@ -15,7 +15,7 @@ Each entry has a short editorial summary in English. Click the title to read the
 
 If the editor passes on a story, they try to explain why by email for form submissions or in a comment on the PR. Replies depend on the editor's availability.
 
-Give each entry a stable `id` and record its `title`, `maker`, `date` (`YYYY-MM-DD`), `category`, `summary`, and original URL (`source`). Set `status` to `published` after approval. The optional `recommenderEmail` field is for editorial follow-up. PR contributors can leave it out. [Story data](src/data/stories.json) · [Categories and field validation](src/lib/stories.ts)
+Add one JSON file per story in [`src/data/stories/`](src/data/stories/), named `<id>.json`. Give each entry a stable `id` and record its `title`, `maker`, `date` (`YYYY-MM-DD`), `category`, `summary`, and original URL (`source`). Set `status` to `published` after approval. Keep submission contact details in Tally for editorial follow-up. [Categories and field validation](src/lib/stories.ts)
 
 ## Local development
 
