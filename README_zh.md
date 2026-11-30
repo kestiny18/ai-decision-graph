@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文
 
+[浏览案例](https://aidecisiongraph.com/) · [了解收录标准](https://aidecisiongraph.com/about/) · [推荐故事](https://tally.so/r/Arv8Qe)
+
 *What can humans do with AI?* 这里记录人们怎样用 AI 做成以前难以做到的事。我们关心一个人遇到了什么问题，哪些判断由人作出，AI 帮上了什么忙，最后发生了什么。一次能从原文核实的失败，也值得收录。
 
 读者可以按生活、创作、学习或工作等场景浏览案例。每篇用一段简短的英文推荐语介绍实践，点标题在新标签页读作者原文，复制按钮分享同一个地址。首页按原文日期倒序排列，数量随收录和筛选自动更新。

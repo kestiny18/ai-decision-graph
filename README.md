@@ -2,6 +2,8 @@
 
 English · [简体中文](README_zh.md)
 
+[Read the stories](https://aidecisiongraph.com/) · [How we choose them](https://aidecisiongraph.com/about/) · [Suggest a story](https://tally.so/r/Arv8Qe)
+
 *What can humans do with AI?* This collection follows people who used AI to do something they previously found difficult. Each story starts with a problem and traces the decisions the person made, where AI helped, and what happened. An experiment that failed belongs here too, if the original account shows what went wrong.
 
 Each entry has a short editorial summary in English. Click the title to read the original account in a new tab, or use the copy button to share the same link. Stories appear newest first by original publication date. When the collection spans multiple categories, readers can filter by areas such as everyday life, creative work, learning, or work. The count reflects the stories in view.
