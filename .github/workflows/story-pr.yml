@@ -1,0 +1,70 @@
+name: Story submissions
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: story-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Story submission check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Identify story changes and check the PR title
+        id: scope
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # The first parent of GitHub's test merge is the base branch.
+          stories=$(git diff --name-only --no-renames HEAD^1 HEAD -- src/data/stories/)
+          validator=$(git diff --name-only HEAD^1 HEAD -- .github/workflows/story-pr.yml src/lib/stories.ts)
+          if [[ -n "$stories" || "$PR_TITLE" == "Add story:"* ]]; then
+            if [[ ! "$PR_TITLE" =~ ^Add\ story:\ [^[:space:]] ]]; then
+              echo '::error::Use the PR title "Add story: <article title>".'
+              exit 1
+            fi
+          elif [[ -z "$validator" ]]; then
+            echo 'No story changes to check.'
+            exit 0
+          fi
+          echo 'validate=true' >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.scope.outputs.validate == 'true'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check story JSON syntax
+        if: steps.scope.outputs.validate == 'true'
+        run: |
+          node --input-type=module <<'JS'
+          import { globSync, readFileSync } from 'node:fs';
+          for (const file of globSync('src/data/stories/*.json')) {
+            try {
+              JSON.parse(readFileSync(file, 'utf8'));
+            } catch (error) {
+              console.error(file, error.message);
+              process.exitCode = 1;
+            }
+          }
+          JS
+
+      - name: Validate story fields and build the collection
+        if: steps.scope.outputs.validate == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build

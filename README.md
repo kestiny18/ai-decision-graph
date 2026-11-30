@@ -17,6 +17,8 @@ Each entry has a short editorial summary in English. Click the title to read the
 
 If the editor passes on a story, they try to explain why by email for form submissions or in a comment on the PR. Replies depend on the editor's availability.
 
+Title a story PR `Add story: <article title>`, for example `Add story: Finding the source of a mysterious beep`. You can use any branch name. The **Story submission check** checks the title, JSON syntax, required fields, and story IDs. It runs again when you edit the PR title or push a correction.
+
 Add one JSON file per story in [`src/data/stories/`](src/data/stories/), named `<id>.json`. Give each entry a stable `id` and record its `title`, `maker`, `date` (`YYYY-MM-DD`), `category`, `summary`, and original URL (`source`). Set `status` to `published` after approval. Keep submission contact details in Tally for editorial follow-up. [Categories and field validation](src/lib/stories.ts)
 
 ## Local development

@@ -17,6 +17,8 @@
 
 如果决定暂不收录，编辑会尽量说明原因。表单投稿通过邮件回复，PR 投稿在原 PR 中回复，视精力而定。
 
+故事 PR 的标题统一写为 `Add story: <文章英文标题>`，例如 `Add story: Finding the source of a mysterious beep`。分支名自定。**Story submission check** 会检查标题、JSON 语法、必填字段和故事 ID。修改 PR 标题或推送修正后会自动重新检查。
+
 在 [`src/data/stories/`](src/data/stories/) 中为每条案例添加一个 `<id>.json` 文件。每条案例使用稳定的 `id`，填写 `title`、`maker`、`date`（`YYYY-MM-DD`）、`category`、`summary` 和原文地址 `source`。审核通过后将 `status` 设为 `published`。投稿人的联系信息留在 Tally 中，供编辑跟进。[可用分类和字段校验](src/lib/stories.ts)
 
 ## 本地运行
