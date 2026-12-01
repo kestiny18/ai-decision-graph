@@ -1,0 +1,10 @@
+{
+  "id": "follow-the-hiker",
+  "status": "published",
+  "title": "Building Follow the Hiker: from an idea to 116 live hikes in 14 days",
+  "maker": "Kraig Adams",
+  "date": "2026-11-18",
+  "category": "making",
+  "summary": "Kraig Adams, a hiking filmmaker who isn’t a programmer, used Claude Code to turn a decade of films, GPS tracks, and guides into a polished site with 116 hiking routes. What caught my eye was his decision to stop adding features and focus on getting the site in front of hikers. Finding an audience and figuring out how to make money from a project take a different set of skills, even when AI can help you ship it. That’s a hurdle many indie builders face, and I’m looking forward to his follow-up.",
+  "source": "https://kraigadams.com/projects/building-follow-the-hiker/"
+}
