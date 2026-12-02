@@ -1,0 +1,10 @@
+{
+  "id": "norwegian-handwriting",
+  "status": "published",
+  "title": "Can We Trust AI to Read Old Norwegian Handwriting?",
+  "maker": "Martin Roe Eidhammer",
+  "date": "2026-09-26",
+  "category": "research",
+  "summary": "What I like about Martin Roe Eidhammer’s experiment is how he checked the AI’s work. He tried several tools on two handwritten Norwegian records. On the church register he could read himself, he caught errors that looked entirely plausible. On a much tougher court record, the tools gave him a few leads to follow. That feels like an honest result. AI can give you a way into a difficult document, and a reliable transcription still takes someone who can check it against the original.",
+  "source": "https://martinroe.com/blog/can-we-trust-ai-to-read-old-norwegian-handwriting/"
+}
