@@ -1,0 +1,10 @@
+{
+  "id": "book-momentum",
+  "status": "published",
+  "title": "What I Learned Building an AI Writing Tool With Claude Code",
+  "maker": "Olena Mytruk",
+  "date": "2026-04-27",
+  "category": "creative",
+  "summary": "While writing a book, Olena worried that taking a break would make it hard to find her way back into the work. She used Claude Code to build a tool that summarized changes in her Scrivener project and suggested what to do next. The first version worked quickly, but real use exposed a mismatch: the detailed recap left her confused rather than ready to write. She and Claude reworked it around what she actually needed, then reflected on what the process taught her about building with AI.",
+  "source": "https://codelikeagirl.substack.com/p/building-with-ai-claude-code-book-momentum-tool"
+}

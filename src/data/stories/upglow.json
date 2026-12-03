@@ -1,0 +1,10 @@
+{
+  "id": "upglow",
+  "status": "published",
+  "title": "I built an AI tool to replace the Google Sheet I've been using for 10+ years",
+  "maker": "Alex Liao",
+  "date": "2026-09-16",
+  "category": "everyday",
+  "summary": "For more than a decade, Alex used Google Sheets to keep a daily record of work, exercise, technical problems and small family moments. As the log grew, searching and making sense of it became harder. He built Upglow so he could write in natural language and let AI organize entries, extract details and create charts. It began replacing several apps in his own routine—but when he shared the project, he was candid that he still had just one user and didn't know whether anyone else needed it.",
+  "source": "https://www.indiehackers.com/post/i-built-an-ai-tool-to-replace-the-googleSheet-ive-been-using-for-10-years-Ec9L6zB70yQNThUAbEyN"
+}
