@@ -1,0 +1,10 @@
+{
+  "id": "career-ops",
+  "status": "published",
+  "title": "career-ops: How I Built an AI Job Search System That Got Me Hired",
+  "maker": "Santiago Fernández de Valderrama Aparicio",
+  "date": "2026-03-17",
+  "category": "work",
+  "summary": "Searching for senior AI roles meant repeatedly reading job descriptions, tailoring a CV and cover letter, filling forms, and tracking applications. Santiago built career-ops with Claude Code to evaluate roles, prepare tailored applications and organize the pipeline. The system handled the analysis; he kept the decisions. It helped him land a Head of Applied AI role, and he later open-sourced the project. The article was updated in November 2026.",
+  "source": "https://santifer.io/career-ops-system"
+}
