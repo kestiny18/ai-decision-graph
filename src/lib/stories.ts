@@ -15,9 +15,9 @@ export const categories = {
 } as const;
 
 const webUrl = z.url({ protocol: /^https?$/ });
+const addedAt = z.iso.datetime({ precision: 0 });
 const storySchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  status: z.enum(['draft', 'published']),
   title: z.string().trim().min(1),
   maker: z.string().trim().min(1),
   recommenderEmail: z.email().optional(),
@@ -25,7 +25,10 @@ const storySchema = z.object({
   category: z.enum(Object.keys(categories) as [keyof typeof categories, ...(keyof typeof categories)[]]),
   summary: z.string().trim().min(1),
   source: webUrl,
-});
+}).and(z.discriminatedUnion('status', [
+  z.object({ status: z.literal('draft'), addedAt: addedAt.optional() }),
+  z.object({ status: z.literal('published'), addedAt }),
+]));
 
 const stories = z.array(storySchema).parse(entries);
 if (new Set(stories.map(story => story.id)).size !== stories.length) {
@@ -33,7 +36,9 @@ if (new Set(stories.map(story => story.id)).size !== stories.length) {
 }
 export const visibleStories = stories
   .filter(story => story.status === 'published')
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => b.addedAt.localeCompare(a.addedAt)
+    || b.date.localeCompare(a.date)
+    || a.id.localeCompare(b.id));
 export const visibleCategories = Object.entries(categories)
   .filter(([key]) => visibleStories.some(story => story.category === key));
 

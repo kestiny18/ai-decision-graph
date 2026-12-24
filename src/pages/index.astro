@@ -14,7 +14,7 @@ import { repositoryUrl, suggestUrl } from '../lib/site';
   <section id="stories" class="archive" aria-labelledby="stories-heading">
     <div class="archive-heading">
       <h2 id="stories-heading">The story collection</h2>
-      {visibleStories.length > 0 && <p class="count" aria-live="polite" aria-atomic="true"><span data-count>{visibleStories.length} {visibleStories.length === 1 ? 'story' : 'stories'}</span>{visibleStories.length > 1 && <><span aria-hidden="true"> / </span>Newest first</>}</p>}
+      {visibleStories.length > 0 && <p class="count" aria-live="polite" aria-atomic="true"><span data-count>{visibleStories.length} {visibleStories.length === 1 ? 'story' : 'stories'}</span>{visibleStories.length > 1 && <><span aria-hidden="true"> / </span>Recently added</>}</p>}
     </div>
     {visibleCategories.length > 1 && <div class="filters" role="group" aria-label="Filter stories by scene" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All stories</button>
@@ -24,7 +24,7 @@ import { repositoryUrl, suggestUrl } from '../lib/site';
       {visibleStories.map(story => <article id={story.id} class="story" data-category={story.category}>
         <div class="story-meta">
           <span class="scene" data-scene={story.category}>{categories[story.category]}</span>
-          <time datetime={story.date}>{formatDate(story.date)}</time>
+          <time datetime={story.date} title="Original publication date">{formatDate(story.date)}</time>
         </div>
         <div class="story-body">
           <h3><a href={story.source} target="_blank" rel="noopener noreferrer" aria-label={`${story.title} (opens in a new tab)`} data-event="read_source">{story.title}</a></h3>
